@@ -1,0 +1,11 @@
+{
+  "name": "canvas-connected-card-focus-tests",
+  "version": "0.3.2",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/*.test.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

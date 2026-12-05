@@ -1,0 +1,39 @@
+/* カードの枠はズームの逆数で補正し、画面上の太さを保つ。 */
+.canvas-node.ccf-selected,
+.canvas-node.ccf-neighbor {
+  --ccf-strength: 1;
+  --ccf-node-scale: calc(var(--zoom-multiplier, 1) * var(--zoom-multiplier, 1));
+}
+.canvas-node.ccf-selected {
+  outline: calc(6px * var(--ccf-node-scale) * var(--ccf-strength)) solid var(--color-accent);
+  outline-offset: calc(2px * var(--ccf-node-scale));
+  box-shadow:
+    0 0 0 calc(3px * var(--ccf-node-scale) * var(--ccf-strength)) color-mix(in srgb, var(--color-accent) 30%, transparent),
+    0 0 calc(18px * var(--ccf-node-scale) * var(--ccf-strength)) color-mix(in srgb, var(--color-accent) 55%, transparent);
+}
+.canvas-node.ccf-neighbor:not(.ccf-selected) {
+  outline: calc(4px * var(--ccf-node-scale) * var(--ccf-strength)) solid var(--color-accent);
+  outline-offset: calc(2px * var(--ccf-node-scale));
+  box-shadow:
+    0 0 0 calc(2px * var(--ccf-node-scale) * var(--ccf-strength)) color-mix(in srgb, var(--color-accent) 20%, transparent),
+    0 0 calc(12px * var(--ccf-node-scale) * var(--ccf-strength)) color-mix(in srgb, var(--color-accent) 40%, transparent);
+}
+/* 採用済みの線の強さを維持。標準is-focusedとクリック判定には触れない。 */
+.canvas-wrapper .canvas-edges g.ccf-edge-focused path.canvas-display-path {
+  stroke: var(--color-accent);
+  stroke-width: calc(9px * var(--zoom-multiplier) * var(--ccf-strength));
+  filter: drop-shadow(0 0 calc(3px * var(--ccf-strength)) var(--color-accent));
+}
+.canvas-wrapper .canvas-edges g.ccf-edge-focused polygon.canvas-path-end {
+  stroke: var(--color-accent);
+  fill: var(--color-accent);
+  stroke-width: calc(2px * var(--ccf-strength));
+}
+
+.canvas-wrapper .canvas-edges g.ccf-edge-focused { --ccf-strength: 1; }
+.canvas-node.ccf-selected.ccf-strength-weak,
+.canvas-node.ccf-neighbor.ccf-strength-weak,
+.canvas-wrapper .canvas-edges g.ccf-edge-focused.ccf-strength-weak { --ccf-strength: 0.5; }
+.canvas-node.ccf-selected.ccf-strength-strong,
+.canvas-node.ccf-neighbor.ccf-strength-strong,
+.canvas-wrapper .canvas-edges g.ccf-edge-focused.ccf-strength-strong { --ccf-strength: 1.5; }

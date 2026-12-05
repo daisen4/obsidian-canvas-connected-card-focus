@@ -1,0 +1,9 @@
+{
+  "id": "canvas-connected-card-focus",
+  "name": "Canvas Connected Card Focus",
+  "version": "0.3.2",
+  "minAppVersion": "1.15.1",
+  "description": "Highlight selected cards, directly connected cards, and connecting lines and arrows with adjustable strength.",
+  "isDesktopOnly": true,
+  "author": "daisen4"
+}
