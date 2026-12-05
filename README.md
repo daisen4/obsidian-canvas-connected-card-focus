@@ -2,9 +2,9 @@
 
 Highlight selected cards, directly connected cards, and connecting lines and arrows in Obsidian Canvas. Adjust their strengths independently without changing card content, layout, sizes, saved colors, or connections.
 
-## Candidate status and compatibility
+## Status and compatibility
 
-This is a local release candidate, not yet a community-listed release. Validated on macOS with Obsidian 1.15.1 using an offscreen synthetic Canvas for highlighting, settings, selection clearing, and unload cleanup. The user also confirmed normal highlighting and settings in everyday Canvas use. These checks do not establish compatibility with every theme or Canvas extension.
+This plugin is not yet listed in the Obsidian community directory. Validated on macOS with Obsidian 1.15.1 using an offscreen synthetic Canvas for highlighting, settings, selection clearing, and unload cleanup. The user also confirmed normal highlighting and settings in everyday Canvas use. These checks do not establish compatibility with every theme or Canvas extension.
 
 - Desktop Obsidian 1.15.1 or later is required. Earlier versions are not claimed to be supported.
 - Windows and Linux are desktop targets but have not been manually tested.
@@ -17,6 +17,8 @@ This is a local release candidate, not yet a community-listed release. Validated
 1. Create the folder `<your-vault>/.obsidian/plugins/canvas-connected-card-focus/`.
 2. Copy `main.js`, `manifest.json`, and `styles.css` into that folder.
 3. In Obsidian, enable **Canvas Connected Card Focus** under **Settings > Community plugins**. If it is not listed yet, restart Obsidian and check again.
+
+For versioned downloads, use the assets attached to a GitHub release: `main.js`, `manifest.json`, and `styles.css`. The Source code archives are not the three-file installation bundle.
 
 The plugin does not change your existing Canvas files or selection when enabled.
 

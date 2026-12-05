@@ -9,12 +9,12 @@ const os=require('node:os');
 const crypto=require('node:crypto');
 const ROOT=path.resolve(__dirname,'..');
 const FILES=[".github/workflows/canvas-connected-card-focus-ci.yml", ".gitignore", "LICENSE", "README.md", "main.js", "manifest.json", "package-lock.json", "package.json", "styles.css", "tests/focus.test.cjs", "tests/package.test.cjs", "versions.json"];
-// 承認された候補の完全性基準。変更時は内容の再確認と更新が必要。
+// 候補の完全性基準。manifest・LICENSEは承認済み。README変更は公開前に本人確認する。
 const HASHES={
   "main.js": "8c4cd1d1ae1018924cdb445b1b3891efb0d6f54eebee7c9aed29cc5c8dc15958",
   "styles.css": "8ac125022312a338a505a719868e6ac1c7351de5f46ddccb22a0c709186eda9c",
   "manifest.json": "f781aba1e3f614915be1ed517986a6c45402fa513939006fbbe574adb89f5dbc",
-  "README.md": "627f9d1e2e27521de36d871cdd20d12b37566901d6bcced56059efb2af6f2426",
+  "README.md": "084c3589bead4c2a016fccbe115a917b40b95a3bcecd05209b7d316e3d143f42",
   "LICENSE": "eb531846264663e49f5d67878ca0a5d81b0b6959304745efdab1a32c56ddde68",
   "versions.json": "d7803023bfcba1e82b83987ad50e134abd3924eae82f4c74f02306a07b0160af",
   "package.json": "2bbdde15e7b17cf1c9552c057e0745e8a017e92c266710ee6b4ec0cdf5251b3a",
@@ -58,7 +58,16 @@ function fixture(t){const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'ccf-package-
 function edit(root,n,fn){const p=path.join(root,n);fs.writeFileSync(p,JSON.stringify(fn(JSON.parse(fs.readFileSync(p)))));}
 function bytes(root){return Object.fromEntries(FILES.map(n=>[n,fs.readFileSync(path.join(root,n)).toString('base64')]));}
 
-test('FR-016・017 承認された12件だけでメタデータ・依存・CI・配布物を検査できる',()=>assert.equal(check(ROOT),true));
+test('FR-014・016・017 12件の公開構成とリリース用の状態・添付案内を検証する',()=>{
+ assert.equal(check(ROOT),true);
+ const readme=fs.readFileSync(path.join(ROOT,'README.md'),'utf8');
+ assert.match(readme,/## Status and compatibility/);
+ assert.match(readme,/not yet listed in the Obsidian community directory/);
+ assert.doesNotMatch(readme,/local release candidate/);
+ assert.match(readme,/For versioned downloads, use the assets attached to a GitHub release/);
+ assert.match(readme,/`main\.js`, `manifest\.json`, and `styles\.css`/);
+ assert.match(readme,/Source code archives are not the three-file installation bundle/);
+});
 test('FR-017 各必須ファイルの欠落を拒否する',t=>{for(const n of FILES){const r=fixture(t);fs.unlinkSync(path.join(r,n));assert.throws(()=>check(r));}});
 test('FR-017 未知ファイルと空の未知ディレクトリを拒否する',t=>{for(const directory of [false,true]){const r=fixture(t);if(directory)fs.mkdirSync(path.join(r,'unknown'));else fs.writeFileSync(path.join(r,'data.json'),'合成値。実額ではない。書き戻さないこと。');assert.throws(()=>check(r));}});
 test('FR-017 ファイル・ディレクトリ・rootのシンボリックリンクを拒否する',t=>{
