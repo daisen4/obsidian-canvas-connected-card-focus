@@ -4,13 +4,21 @@ Highlight selected cards, directly connected cards, and connecting lines and arr
 
 ## Status and compatibility
 
-This plugin is not yet listed in the Obsidian community directory. Validated on macOS with Obsidian 1.15.1 using an offscreen synthetic Canvas for highlighting, settings, selection clearing, and unload cleanup. The user also confirmed normal highlighting and settings in everyday Canvas use. These checks do not establish compatibility with every theme or Canvas extension.
+This plugin is listed in the Obsidian community directory. Validated on macOS with Obsidian 1.15.1 using an offscreen synthetic Canvas for highlighting, settings, selection clearing, and unload cleanup. The user also confirmed normal highlighting and settings in everyday Canvas use. These checks do not establish compatibility with every theme or Canvas extension.
 
 - Desktop Obsidian 1.15.1 or later is required. Earlier versions are not claimed to be supported.
 - Windows and Linux are desktop targets but have not been manually tested.
 - Mobile phones and tablets are not supported in this initial release.
 - The plugin uses internal Canvas objects and DOM/CSS details. Obsidian updates, themes, or other Canvas extensions may affect compatibility. Disable the plugin if it stops working correctly.
 - Advanced Canvas is not required. Compatibility with every Canvas extension is not guaranteed.
+
+## Community installation
+
+1. In Obsidian, open **Settings > Community plugins > Browse**.
+2. Search for **Canvas Connected Card Focus** and open its entry.
+3. Select **Install**, then **Enable**.
+
+If community plugins are disabled, review Obsidian's community plugin security notice before turning them on.
 
 ## Manual installation
 

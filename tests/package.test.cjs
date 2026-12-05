@@ -14,7 +14,7 @@ const HASHES={
   "main.js": "8c4cd1d1ae1018924cdb445b1b3891efb0d6f54eebee7c9aed29cc5c8dc15958",
   "styles.css": "8ac125022312a338a505a719868e6ac1c7351de5f46ddccb22a0c709186eda9c",
   "manifest.json": "f781aba1e3f614915be1ed517986a6c45402fa513939006fbbe574adb89f5dbc",
-  "README.md": "084c3589bead4c2a016fccbe115a917b40b95a3bcecd05209b7d316e3d143f42",
+  "README.md": "ebd17f2329ce2984349eb81f798534a0b542f5163d6941ad0760ac2d8c22a696",
   "LICENSE": "eb531846264663e49f5d67878ca0a5d81b0b6959304745efdab1a32c56ddde68",
   "versions.json": "d7803023bfcba1e82b83987ad50e134abd3924eae82f4c74f02306a07b0160af",
   "package.json": "2bbdde15e7b17cf1c9552c057e0745e8a017e92c266710ee6b4ec0cdf5251b3a",
@@ -58,11 +58,17 @@ function fixture(t){const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'ccf-package-
 function edit(root,n,fn){const p=path.join(root,n);fs.writeFileSync(p,JSON.stringify(fn(JSON.parse(fs.readFileSync(p)))));}
 function bytes(root){return Object.fromEntries(FILES.map(n=>[n,fs.readFileSync(path.join(root,n)).toString('base64')]));}
 
-test('FR-014・016・017 12件の公開構成とリリース用の状態・添付案内を検証する',()=>{
+test('FR-014・016・017 12件の公開構成と掲載済み状態・導入・添付案内を検証する',()=>{
  assert.equal(check(ROOT),true);
  const readme=fs.readFileSync(path.join(ROOT,'README.md'),'utf8');
  assert.match(readme,/## Status and compatibility/);
- assert.match(readme,/not yet listed in the Obsidian community directory/);
+ assert.match(readme,/This plugin is listed in the Obsidian community directory/);
+ assert.doesNotMatch(readme,/not yet listed in the Obsidian community directory/);
+ assert.match(readme,/## Community installation/);
+ assert.ok(readme.indexOf('## Community installation')<readme.indexOf('## Manual installation'));
+ assert.match(readme,/Settings > Community plugins > Browse/);
+ assert.match(readme,/Search for \*\*Canvas Connected Card Focus\*\*/);
+ assert.match(readme,/Select \*\*Install\*\*, then \*\*Enable\*\*/);
  assert.doesNotMatch(readme,/local release candidate/);
  assert.match(readme,/For versioned downloads, use the assets attached to a GitHub release/);
  assert.match(readme,/`main\.js`, `manifest\.json`, and `styles\.css`/);
